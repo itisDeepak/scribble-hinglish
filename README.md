@@ -71,7 +71,7 @@ Run the tests with:
 npm test
 ```
 
-The same tests run on GitHub Actions for every push and pull request.
+The same tests run on GitHub Actions for every push and pull request. When they pass on `main`, the workflow also redeploys the live site.
 
 ## 🚀 Deployment
 
@@ -83,7 +83,12 @@ To deploy your own copy:
 2. In the [Render dashboard](https://dashboard.render.com), select **New** > **Blueprint** and connect your fork.
 3. Select **Deploy Blueprint**.
 
-When Render is connected through its GitHub integration, it redeploys automatically on every push to `main`. If the service was created from a public repository URL instead, select **Manual Deploy** > **Deploy latest commit** after pushing.
+When Render is connected through its GitHub integration, it redeploys automatically on every push to `main`. If the service was created from a public repository URL instead, the [CI workflow](.github/workflows/ci.yml) redeploys it after the tests pass:
+
+1. In Render, open the service and go to **Settings** > **Deploy Hook**, then copy the URL.
+2. In GitHub, go to **Settings** > **Secrets and variables** > **Actions** and add a repository secret named `RENDER_DEPLOY_HOOK` with that URL.
+
+Without the secret, the deploy step is skipped and you can redeploy from Render with **Manual Deploy** > **Deploy latest commit**.
 
 **Keeping it awake:** a free Render service sleeps after 15 minutes without traffic. The live site is kept awake by a [cron-job.org](https://cron-job.org) job that requests `https://scribble-hinglish.onrender.com/api/languages` every 10 minutes. Game rooms are held in memory, so they're cleared whenever the service restarts or redeploys.
 
