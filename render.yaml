@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: scribble-hinglish
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/languages
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20

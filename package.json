@@ -1,0 +1,21 @@
+{
+  "name": "scribble-hinglish",
+  "version": "1.0.0",
+  "description": "Multiplayer drawing & guessing game (skribbl-style) with an extra Hinglish word language",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

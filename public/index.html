@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>scribble.in - Free Multiplayer Drawing &amp; Guessing Game (English + Hinglish)</title>
+  <meta name="description" content="A free multiplayer drawing and guessing game. Draw, guess and win - now with Hinglish words!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ================= HOME ================= -->
+  <main id="home" class="screen">
+    <div class="logo" id="home-logo" aria-label="scribble.in"></div>
+    <div class="parade" id="parade" aria-hidden="true"></div>
+
+    <section class="panel home-panel">
+      <div class="home-row">
+        <input id="name-input" class="input" type="text" maxlength="20" placeholder="Enter your name" autocomplete="off" spellcheck="false">
+        <select id="lang-select" class="input select" aria-label="Language"></select>
+      </div>
+
+      <div class="customizer">
+        <div class="cust-arrows">
+          <button class="arrow" data-part="0" data-dir="-1" title="Previous color">&#9664;</button>
+          <button class="arrow" data-part="1" data-dir="-1" title="Previous eyes">&#9664;</button>
+          <button class="arrow" data-part="2" data-dir="-1" title="Previous mouth">&#9664;</button>
+        </div>
+        <canvas id="avatar-preview" width="192" height="192" title="Click to randomize"></canvas>
+        <div class="cust-arrows">
+          <button class="arrow" data-part="0" data-dir="1" title="Next color">&#9654;</button>
+          <button class="arrow" data-part="1" data-dir="1" title="Next eyes">&#9654;</button>
+          <button class="arrow" data-part="2" data-dir="1" title="Next mouth">&#9654;</button>
+        </div>
+        <button id="randomize-btn" class="dice" title="Randomize your avatar">🎲</button>
+      </div>
+
+      <button id="play-btn" class="btn btn-play">Play!</button>
+      <button id="create-btn" class="btn btn-private">Create Private Room</button>
+      <div id="home-error" class="home-error" role="alert"></div>
+    </section>
+
+    <section class="info-row">
+      <article class="panel info-box">
+        <h2>About</h2>
+        <p><b>scribble.in</b> is a free online multiplayer drawing and guessing pictionary game.</p>
+        <p>A normal game consists of a few rounds, where every round a player has to draw their chosen word and others have to guess it to gain points!</p>
+        <p>The person with the most points at the end of the game will then be crowned as the winner!</p>
+      </article>
+      <article class="panel info-box highlight">
+        <h2>New: Hinglish 🇮🇳</h2>
+        <p>Pick <b>Hinglish</b> from the language menu to draw and guess desi words written in English letters &mdash; <i>chai, jugaad, golgappa, rickshaw, mehendi</i> and hundreds more!</p>
+        <p>Spellings are flexible: <i>paani</i>, <i>pani</i> and <i>panni</i> all count as correct.</p>
+      </article>
+      <article class="panel info-box">
+        <h2>How to play</h2>
+        <ol class="how-to">
+          <li>When it's your turn, choose a word you want to draw!</li>
+          <li>Try to draw your chosen word! No spelling!</li>
+          <li>Let other players try to guess your drawn word!</li>
+          <li>When it's not your turn, try to guess what other players are drawing!</li>
+          <li>Score the most points and be crowned the winner at the end!</li>
+        </ol>
+      </article>
+    </section>
+    <footer class="footer">Made with ✏️ &mdash; a fan-made drawing &amp; guessing game.</footer>
+  </main>
+
+  <!-- ================= GAME ================= -->
+  <main id="game" class="screen hidden">
+    <div class="game-wrapper">
+      <header class="game-logo-row">
+        <div class="logo logo-small" id="game-logo" aria-label="scribble.in"></div>
+      </header>
+
+      <div class="game-bar">
+        <div class="clock" title="Time left">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="35" r="25" fill="#fff" stroke="#222" stroke-width="5"/>
+            <rect x="27" y="3" width="10" height="7" rx="2" fill="#222"/>
+          </svg>
+          <span id="timer">0</span>
+        </div>
+        <div class="round-text" id="round-text"></div>
+        <div class="word-area">
+          <div class="word-label" id="word-label">WAITING</div>
+          <div class="word" id="word-display"></div>
+        </div>
+        <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" stroke="#222" stroke-width="1.2" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+        </button>
+      </div>
+
+      <div class="game-main">
+        <aside class="players" id="players" aria-label="Players"></aside>
+
+        <section class="board">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="canvas" width="800" height="600"></canvas>
+            <div class="brush-cursor hidden" id="brush-cursor"></div>
+            <div class="rate-bar hidden" id="rate-bar">
+              <button data-rate="like" title="Like this drawing">👍</button>
+              <button data-rate="dislike" title="Dislike this drawing">👎</button>
+            </div>
+            <div class="overlay hidden" id="overlay">
+              <div class="overlay-content" id="overlay-content"></div>
+            </div>
+          </div>
+
+          <div class="toolbar hidden" id="toolbar">
+            <div class="current-color" id="current-color" title="Current color"></div>
+            <div class="palette" id="palette"></div>
+            <div class="tool-group sizes" id="sizes"></div>
+            <div class="tool-group">
+              <button class="tool" data-tool="brush" title="Brush (B)">🖌️</button>
+              <button class="tool" data-tool="fill" title="Fill (F)">🪣</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool" id="undo-btn" title="Undo (U / Ctrl+Z)">↩️</button>
+              <button class="tool" id="clear-btn" title="Clear (C)">🗑️</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="chat">
+          <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form" autocomplete="off">
+            <input id="chat-input" class="chat-input" type="text" maxlength="100" placeholder="Type your guess here..." spellcheck="false">
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
