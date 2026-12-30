@@ -47,10 +47,17 @@ Open **<https://scribble-hinglish.onrender.com>** in any browser on desktop or m
 ### ☕ Hinglish
 
 * The list has 430+ Hinglish words and phrases covering food, household items, animals, festivals, games, places, and desi phrases. See [words/hinglish.js](words/hinglish.js).
-* Spelling is flexible. `paani`, `pani`, and `panni` all match, as do `cheeni` and `chini`, `kabootar` and `kabutar`, and `gaon` and `gaanv`. Doubled letters, `ee`/`i`, `oo`/`u`, `w`/`v`, `z`/`j`, and `ph`/`f` are treated as the same.
-* A word can list alternate answers with `|`, for example `golgappa|pani puri|puchka`. Custom words support this too, for example `chai|chay`.
+* Each word uses its most common spelling, and **guesses must match it exactly**, the same as in English. `chai` is correct but `chay` isn't. Only letter case and extra spaces are ignored. A guess that's one letter off shows a private "'chay' is close!" hint but scores nothing.
 
-To add words, edit [words/hinglish.js](words/hinglish.js) and open a pull request. Put the main spelling first and alternate spellings after `|`.
+To add words, edit [words/hinglish.js](words/hinglish.js) and open a pull request.
+
+### 🏆 Scoring
+
+Scoring follows skribbl.io:
+
+* **Guessers** score more for guessing early. The faster and earlier you guess, the more points you get, from about 500 down to a minimum of 50.
+* **The drawer** gets a small share of every correct guess: 15% of the guesser's points plus 25. A single guess is worth much more to the guesser than to the drawer, but the drawer's total grows with the number of players who guess.
+* If nobody guesses the word, nobody scores.
 
 ## 💻 Run locally
 
@@ -98,7 +105,7 @@ Without the secret, the deploy step is skipped and you can redeploy from Render 
 |------|---------|
 | `server.js` | Express and Socket.IO server with room matchmaking |
 | `lib/room.js` | Game state machine for the lobby, rounds, turns, hints, scoring, and kicks |
-| `lib/guess.js` | Guess matching, Hinglish spelling normalization, and close-guess detection |
+| `lib/guess.js` | Exact guess matching and close-guess detection |
 | `words/` | English and Hinglish word lists |
 | `public/` | Client UI: HTML, CSS, canvas drawing, and procedurally drawn avatars |
 | `tests/` | Unit tests and end-to-end multiplayer tests |

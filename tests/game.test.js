@@ -59,7 +59,7 @@ test('a private Hinglish game plays a full turn end to end', async () => {
     const choose = await choosing;
     assert.strictEqual(choose.drawerId, host.id);
     assert.strictEqual(choose.choices.length, 3);
-    const hinglishWords = new Set(hinglish.map((w) => w.split('|')[0]));
+    const hinglishWords = new Set(hinglish);
     for (const w of choose.choices) assert.ok(hinglishWords.has(w), `${w} should be a Hinglish word`);
 
     const hostDrawing = waitFor(host, 'room:update', (s) => s.state === 'drawing');
@@ -83,6 +83,12 @@ test('a private Hinglish game plays a full turn end to end', async () => {
     // The guesser cannot draw.
     guest.emit('draw', [{ t: 'l', s: 1, c: 2, w: 10, x0: 0, y0: 0, x1: 1, y1: 1 }]);
 
+    // A guess that is one letter off is only "close" and does not score.
+    const close = waitFor(guest, 'chat', (m) => m.type === 'close');
+    guest.emit('chat', `${drawSnap.word}x`);
+    await close;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
     const revealed = waitFor(guest, 'word:reveal');
     const turnEnd = waitFor(host, 'room:update', (s) => s.state === 'turnEnd');
     guest.emit('chat', drawSnap.word.toUpperCase());
@@ -92,8 +98,11 @@ test('a private Hinglish game plays a full turn end to end', async () => {
     assert.strictEqual(end.overlay.word, drawSnap.word);
     const guestPlayer = end.players.find((p) => p.id === guest.id);
     const hostPlayer = end.players.find((p) => p.id === host.id);
-    assert.ok(guestPlayer.score > 0);
-    assert.ok(hostPlayer.score > 0);
+    assert.ok(hostPlayer.score > 0, 'the drawer earns points when someone guesses');
+    assert.ok(
+      guestPlayer.score > hostPlayer.score * 2,
+      `guesser (${guestPlayer.score}) should earn far more than drawer (${hostPlayer.score})`,
+    );
     assert.strictEqual(guestPlayer.name, '<b>Guest</b>');
   } finally {
     host.disconnect();

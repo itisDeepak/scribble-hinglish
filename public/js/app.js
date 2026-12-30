@@ -644,8 +644,7 @@
     ta.maxLength = 20000;
     ta.disabled = !owner;
     ta.placeholder =
-      'Minimum of 10 words if "custom words only" is on. 1-32 characters per word, separated by a , (comma). ' +
-      'Tip: add spelling variants with | like chai|chay';
+      'Minimum of 10 words if "custom words only" is on. 1-32 characters per word, separated by a , (comma).';
     const sendWords = () => socket.emit('settings', { customWords: ta.value });
     ta.addEventListener('input', () => {
       clearTimeout(customWordsTimer);
