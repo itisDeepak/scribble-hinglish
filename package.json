@@ -2,13 +2,23 @@
   "name": "scribble-hinglish",
   "version": "1.0.0",
   "description": "Multiplayer drawing & guessing game (skribbl-style) with an extra Hinglish word language",
+  "homepage": "https://scribble-hinglish.onrender.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itisDeepak/scribble-hinglish.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itisDeepak/scribble-hinglish/issues"
+  },
+  "author": "Deepak Sharma",
+  "keywords": ["skribbl", "pictionary", "drawing-game", "multiplayer", "socket-io", "hinglish"],
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "license": "MIT",
   "dependencies": {

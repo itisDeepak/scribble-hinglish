@@ -1237,3 +1237,39 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones: put the word on its own row so it never overlaps the round text. */
+@media (max-width: 600px) {
+  .game-bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding-bottom: 4px;
+  }
+
+  .word-area {
+    position: static;
+    transform: none;
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .logo-small span {
+    font-size: 36px;
+  }
+
+  .logo-small span.dot {
+    font-size: 20px;
+  }
+
+  .player-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-avatar canvas {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
